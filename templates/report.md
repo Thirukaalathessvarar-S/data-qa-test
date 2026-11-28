@@ -4,6 +4,7 @@
 - Entities checked: <n>  ·  Fields checked: <n>
 - Gaps found: <n> (critical <n>)  ·  Approved & fixed: <n>  ·  Skipped by human: <n>
 - Backend: <stack> — <has / has no> server-side validation
+- Inventory rows: <n>  ·  HIL questions asked: <n> (must be equal)
 
 ## Decisions (one row per field, in the order asked)
 
@@ -21,6 +22,12 @@
 | Entity.field | Bad values | UI blocked? | API rejected? | Valid edge accepted? |
 |---|---|---|---|---|
 | Product.stock | 0, -5, 1.5, "abc", "" | ✅ | ✅ 400 | ✅ `1` |
+
+## Existing bad data
+
+| Entity.field | Records breaking the rule | Human decision | Done |
+|---|---|---|---|
+| Product.stock | 2 (stock 0) | report only | listed, not changed |
 
 ## Skipped / open items
 - <field> — skipped by human / needs backend that does not exist yet / ...
